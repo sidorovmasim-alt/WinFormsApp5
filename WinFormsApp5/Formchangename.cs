@@ -17,15 +17,15 @@ namespace WinFormsApp5
             InitializeComponent();
         }
         public string InputValue { get; private set; }
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void button1_Click(object sender, EventArgs e)
         {
             InputValue = textBox1.Text;
             DialogResult = DialogResult.OK;
+            Close();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
             Close();
         }
     }

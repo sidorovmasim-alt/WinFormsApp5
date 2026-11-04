@@ -31,6 +31,7 @@
             label1 = new Label();
             textBox1 = new TextBox();
             button1 = new Button();
+            button2 = new Button();
             SuspendLayout();
             // 
             // label1
@@ -52,7 +53,7 @@
             // button1
             // 
             button1.Font = new Font("Roboto", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            button1.Location = new Point(112, 214);
+            button1.Location = new Point(112, 171);
             button1.Name = "button1";
             button1.Size = new Size(202, 94);
             button1.TabIndex = 2;
@@ -60,12 +61,23 @@
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
+            // button2
+            // 
+            button2.Location = new Point(112, 290);
+            button2.Name = "button2";
+            button2.Size = new Size(202, 23);
+            button2.TabIndex = 3;
+            button2.Text = "закрыть";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
             // Formchangename
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ScrollBar;
             ClientSize = new Size(441, 380);
+            Controls.Add(button2);
             Controls.Add(button1);
             Controls.Add(textBox1);
             Controls.Add(label1);
@@ -80,5 +92,6 @@
         private Label label1;
         private TextBox textBox1;
         private Button button1;
+        private Button button2;
     }
 }

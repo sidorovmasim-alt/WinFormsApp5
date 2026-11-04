@@ -1,50 +1,63 @@
 ﻿using ClassLibrary1;
+using DataAccessLayer;
+using DataAccessLayer.Repositories;
+using System.Security.Cryptography.X509Certificates;
 
 namespace BusinessLogic
 {
     public class Logic
     {
-        public List<Spacecraft> Spacecrafts = new List<Spacecraft>();
-
+        public IRepository<Spacecraft> _repository { get; set; }
+        public Logic(IRepository<Spacecraft> repository)
+        {
+            _repository = repository;
+        }
+        
         /// <summary>
-        /// Добавляет в список новый космический аппарат
+        /// Добавляет в БД новый космический аппарат
         /// </summary>
         /// <param name="spacecraftName">имя аппарата</param>
         /// <param name="startdate">Дата запуска</param>
         /// <param name="spacecrafttype">Тип космического аппарата</param>
-        public void addSpacecraft(string spacecraftName, DateOnly startdate, string spacecrafttype)
+        /// <param name="country">Страна производитель
+        public void AddSpacecraft(string spacecraftName, DateOnly startdate, string spacecrafttype, string country)
         {
             Spacecraft spacecraft = new Spacecraft()
             {
-                name = spacecraftName,
-                startyear = startdate,
-                type = spacecrafttype
+                Name = spacecraftName,
+                Startyear = startdate,
+                Type = spacecrafttype,
+                Country = country,
+                //Id= Fid,
+
             };
-            Spacecrafts.Add(spacecraft);
+            _repository.Create(spacecraft);
+            //Spacecrafts.Add(spacecraft);
+            //Fid += 1;
         }
         /// <summary>
         /// Выводит список всех космических аппоратов
         /// </summary>
-        /// <returns></returns>
-        public string Getall()
+        /// <returns>строка </returns>
+        public string GetAll()
         {
             string s = "";
-            foreach (Spacecraft spacecraft in Spacecrafts)
+            foreach (Spacecraft spacecraft in _repository.ReadAll())
             {
-                s += "// "+spacecraft.name + ", " + spacecraft.startyear + ", " + spacecraft.type + "//   \n";
+                s += "Id: " + spacecraft.Id + ", Назване: " + spacecraft.Name + ", Дата запуска: " + spacecraft.Startyear + ", тип аппарата: " + spacecraft.Type + ", страна производитель: " + spacecraft.Country + " \n";
             }
             return s;
         }
         /// <summary>
-        /// Удаляет из списка космический аппарат
+        /// Удаляет космический аппарат из БД по его Id
         /// </summary>
-        /// <param name="Spacename">имя аппарат который нужно удалить</param>
-        public void DeleteCraft(string Spacename)
+        /// <param name="idtodel">Id космического аппарата для удаления</param>
+        public void DeleteSpaceraft(int idtodel)
         {
-            Spacecraft todel = Spacecrafts.FirstOrDefault(p => p.name == Spacename);
+            Spacecraft todel = _repository.ReadById(idtodel);
             if (todel != null)
             {
-                Spacecrafts.Remove(todel);
+                _repository.Delete(todel);
             }
             else { Console.WriteLine("Такого объекта нет"); }
 
@@ -52,71 +65,138 @@ namespace BusinessLogic
         /// <summary>
         /// Обновление имени у аппарата
         /// </summary>
-        /// <param name="Spacename">текущие имя для поиска</param>
+        /// <param name="Idtochange">текущие Id для поиска</param>
         /// <param name="newname">новое имя</param>
-        public void Updatename(string Spacename, string newname)
+        public void UpdateName(int Idtochange, string newname)
         {
-            Spacecraft tochange = Spacecrafts.FirstOrDefault(p => p.name == Spacename);
+            var tochange = _repository.ReadById(Idtochange);
             if (tochange != null)
             {
-                tochange.name = newname;
+                tochange.Name = newname;
+                _repository.Update(tochange);
             }
         }
         /// <summary>
         /// Обновление даты запуска
         /// </summary>
-        /// <param name="Spacename">текущие имя для поиска</param>
+        /// <param name="Idtochange">текущие id для поиска</param>
         /// <param name="newdate">новая дата старта</param>
-        public void Updatedate(string Spacename, DateOnly newdate)
+        public void UpdateDate(int Idtochange, DateOnly newdate)
         {
-            Spacecraft tochange = Spacecrafts.FirstOrDefault(p => p.name == Spacename);
+            Spacecraft tochange = _repository.ReadById(Idtochange);
             if (tochange != null)
             {
-                tochange.startyear = newdate;
+                tochange.Startyear = newdate;
+                _repository.Update(tochange);
             }
         }
         /// <summary>
         /// Обновление типа космического аппарата
         /// </summary>
-        /// <param name="Spacename">текущие имя для поиска</param>
+        /// <param name="Idtochange">текущие Id для поиска</param>
         /// <param name="newtype">новый тип</param>
-        public void Updatetype(string Spacename, string newtype)
+        public void UpdateType(int Idtochange, string newtype)
         {
-            Spacecraft tochange = Spacecrafts.FirstOrDefault(p => p.name == Spacename);
+            Spacecraft tochange = _repository.ReadById(Idtochange);
             if (tochange != null)
             {
-                tochange.type = newtype;
+                tochange.Type = newtype;
+                _repository.Update(tochange);
             }
+        }
+        /// <summary>
+        /// метод для получения списка всех объектов
+        /// </summary>
+        /// <returns></returns>
+        public IEnumerable<Spacecraft> GetAllSpacecrafts()
+        {
+            return _repository.ReadAll();
+        }
+
+
+    }
+    /// <summary>
+    /// классс содержащий метод сортировки по году старта
+    /// </summary>
+    public class Spacecraftsorterbydate : Interfacesorter
+    {
+        Logic logic;
+        public Spacecraftsorterbydate(Logic log)
+        {
+            logic = log;
         }
         /// <summary>
         /// Сортировка по дате
         /// </summary>
         /// <param name="k">параметр определяющий направление сортировки (true)-по возростанию (false)- по убыанию</param>
-        public void SortonDate(bool k)
+        public List<Spacecraft> Sort(bool k)
         {
+            var list = logic.GetAllSpacecrafts().ToList(); ;
+
             if (k == true)
             {
-                Spacecrafts.Sort((a, b) => a.startyear.CompareTo(b.startyear));
+                list.Sort((a, b) => a.Startyear.CompareTo(b.Startyear));
             }
             else if (k == false)
             {
-                Spacecrafts.Sort((a, b) => b.startyear.CompareTo(a.startyear));
+                list.Sort((a, b) => b.Startyear.CompareTo(a.Startyear));
             }
+            return list;
+        }
+
+    }
+    /// <summary>
+    /// Класс содержащий метод фильтрации по стране
+    /// </summary>
+    public class Spacecraftfilterbycountry : Interfacefilter
+    {
+        public Logic logic;
+        public Spacecraftfilterbycountry(Logic log)
+        {
+            logic = log;
+        }
+        /// <summary>
+        /// Фильтрует космические аппараты по стране производителю
+        /// </summary>
+        /// <param name="HomeCountry">Страна производитель</param>
+        /// <returns>Возвращает список космических аппартов произведённых в одной стране</returns>
+        public List<Spacecraft> Filter(string HomeCountry)
+        {
+            var list = logic.GetAllSpacecrafts().ToList(); ;
+
+
+            var One_country_Spacecraft = list.Where(p => p.Country == HomeCountry).ToList();
+
+            return One_country_Spacecraft;
+        }
+    }
+    /// <summary>
+    /// Класс содержащий етод сортировки по типу
+    /// </summary>
+    public class Spacecraftsorterbytype : Interfacesorter
+    {
+        Logic logic;
+        public Spacecraftsorterbytype(Logic log)
+        {
+            logic = log;
         }
         /// <summary>
         /// Сортировка по типу
         /// </summary>
         /// <param name="k">параметр определяющий направление сортировки (true)-по возростанию (false)- по убыанию</param>
-        public void Sortontype(bool k)
+        public List<Spacecraft> Sort(bool k)
         {
+            var list = logic.GetAllSpacecrafts().ToList(); ;
+
             if (k == true)
             {
-                Spacecrafts.Sort((a, b) => a.type.CompareTo(b.type));
+                list.Sort((a, b) => a.Type.CompareTo(b.Type));
             }
             else if (k == false)
             {
-                Spacecrafts.Sort((a, b) => b.type.CompareTo(a.type));
+                list.Sort((a, b) => b.Type.CompareTo(a.Type));
             }
+            return list;
         }
     }
 }

@@ -29,8 +29,10 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            comboBox1 = new ComboBox();
             label4 = new Label();
             button1 = new Button();
+            label9 = new Label();
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
@@ -50,12 +52,19 @@
             button9 = new Button();
             button8 = new Button();
             panel4 = new Panel();
+            button11 = new Button();
+            comboBox2 = new ComboBox();
+            listView1 = new ListView();
+            Id = new ColumnHeader();
+            Имя = new ColumnHeader();
+            Тип = new ColumnHeader();
+            Страна = new ColumnHeader();
+            Год_старта = new ColumnHeader();
             button7 = new Button();
             button5 = new Button();
             button6 = new Button();
             button4 = new Button();
             button3 = new Button();
-            listBox1 = new ListBox();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
@@ -65,8 +74,10 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.ActiveCaption;
+            panel1.Controls.Add(comboBox1);
             panel1.Controls.Add(label4);
             panel1.Controls.Add(button1);
+            panel1.Controls.Add(label9);
             panel1.Controls.Add(label3);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(label1);
@@ -77,6 +88,15 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(282, 428);
             panel1.TabIndex = 0;
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "Асашай", "СССР", "Россия", "Китай", "Индия", "Франция", "Япония", "Великобритания" });
+            comboBox1.Location = new Point(26, 285);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(200, 23);
+            comboBox1.TabIndex = 4;
             // 
             // label4
             // 
@@ -98,6 +118,17 @@
             button1.Text = "Добавить космический аппарат";
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.BackColor = SystemColors.ControlDarkDark;
+            label9.ForeColor = SystemColors.ButtonFace;
+            label9.Location = new Point(26, 267);
+            label9.Name = "label9";
+            label9.Size = new Size(132, 15);
+            label9.TabIndex = 2;
+            label9.Text = "Страна производитель";
             // 
             // label3
             // 
@@ -200,9 +231,9 @@
             label6.ForeColor = SystemColors.ButtonFace;
             label6.Location = new Point(6, 136);
             label6.Name = "label6";
-            label6.Size = new Size(166, 15);
+            label6.Size = new Size(152, 15);
             label6.TabIndex = 2;
-            label6.Text = "Имя космического аппарата";
+            label6.Text = "Id космического аппарата";
             // 
             // textBox2
             // 
@@ -220,7 +251,7 @@
             panel3.Controls.Add(button10);
             panel3.Controls.Add(button9);
             panel3.Controls.Add(button8);
-            panel3.Location = new Point(601, 12);
+            panel3.Location = new Point(586, 12);
             panel3.Name = "panel3";
             panel3.Size = new Size(179, 427);
             panel3.TabIndex = 2;
@@ -242,7 +273,7 @@
             label8.Name = "label8";
             label8.Size = new Size(166, 49);
             label8.TabIndex = 2;
-            label8.Text = "Введите имя космического аппарата, данне о котором хотите изменить";
+            label8.Text = "Введите Id космического аппарата, данне о котором хотите изменить";
             // 
             // button10
             // 
@@ -283,24 +314,83 @@
             // panel4
             // 
             panel4.BackColor = SystemColors.ActiveCaption;
-            panel4.Controls.Add(listBox1);
+            panel4.Controls.Add(button11);
+            panel4.Controls.Add(comboBox2);
+            panel4.Controls.Add(listView1);
             panel4.Controls.Add(button7);
             panel4.Controls.Add(button5);
             panel4.Controls.Add(button6);
             panel4.Controls.Add(button4);
             panel4.Controls.Add(button3);
-            panel4.Location = new Point(790, 12);
+            panel4.Location = new Point(771, 12);
             panel4.Name = "panel4";
-            panel4.Size = new Size(503, 427);
+            panel4.Size = new Size(583, 427);
             panel4.TabIndex = 3;
+            // 
+            // button11
+            // 
+            button11.BackColor = SystemColors.ButtonShadow;
+            button11.Font = new Font("Roboto", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            button11.Location = new Point(354, 348);
+            button11.Name = "button11";
+            button11.Size = new Size(200, 62);
+            button11.TabIndex = 5;
+            button11.Text = "Фильтровать по стране";
+            button11.UseVisualStyleBackColor = false;
+            button11.Click += button11_Click;
+            // 
+            // comboBox2
+            // 
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Items.AddRange(new object[] { "Асашай", "СССР", "Россия", "Китай", "Индия", "Франция", "Япония", "Великобритания" });
+            comboBox2.Location = new Point(354, 308);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(200, 23);
+            comboBox2.TabIndex = 4;
+            // 
+            // listView1
+            // 
+            listView1.Columns.AddRange(new ColumnHeader[] { Id, Имя, Тип, Страна, Год_старта });
+            listView1.GridLines = true;
+            listView1.Location = new Point(3, 39);
+            listView1.Name = "listView1";
+            listView1.Size = new Size(566, 202);
+            listView1.TabIndex = 3;
+            listView1.UseCompatibleStateImageBehavior = false;
+            listView1.View = View.Details;
+            // 
+            // Id
+            // 
+            Id.Text = "Id";
+            Id.Width = 50;
+            // 
+            // Имя
+            // 
+            Имя.Text = "Имя";
+            Имя.Width = 150;
+            // 
+            // Тип
+            // 
+            Тип.Text = "Тип";
+            Тип.Width = 140;
+            // 
+            // Страна
+            // 
+            Страна.Text = "Страна";
+            Страна.Width = 120;
+            // 
+            // Год_старта
+            // 
+            Год_старта.Text = "Год старта";
+            Год_старта.Width = 100;
             // 
             // button7
             // 
             button7.BackColor = SystemColors.ActiveBorder;
             button7.Font = new Font("Roboto", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            button7.Location = new Point(293, 361);
+            button7.Location = new Point(181, 361);
             button7.Name = "button7";
-            button7.Size = new Size(173, 49);
+            button7.Size = new Size(158, 49);
             button7.TabIndex = 2;
             button7.Text = "Сортировать по типу (убывание)";
             button7.UseVisualStyleBackColor = false;
@@ -310,9 +400,9 @@
             // 
             button5.BackColor = SystemColors.ActiveBorder;
             button5.Font = new Font("Roboto", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            button5.Location = new Point(56, 361);
+            button5.Location = new Point(22, 361);
             button5.Name = "button5";
-            button5.Size = new Size(173, 49);
+            button5.Size = new Size(153, 49);
             button5.TabIndex = 2;
             button5.Text = "Сортировать по дате (убывание)";
             button5.UseVisualStyleBackColor = false;
@@ -322,9 +412,9 @@
             // 
             button6.BackColor = SystemColors.ActiveBorder;
             button6.Font = new Font("Roboto", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            button6.Location = new Point(293, 308);
+            button6.Location = new Point(181, 308);
             button6.Name = "button6";
-            button6.Size = new Size(173, 49);
+            button6.Size = new Size(158, 49);
             button6.TabIndex = 2;
             button6.Text = "Сортировать по типу (возрастание)";
             button6.UseVisualStyleBackColor = false;
@@ -334,9 +424,9 @@
             // 
             button4.BackColor = SystemColors.ActiveBorder;
             button4.Font = new Font("Roboto", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            button4.Location = new Point(56, 308);
+            button4.Location = new Point(22, 308);
             button4.Name = "button4";
-            button4.Size = new Size(173, 49);
+            button4.Size = new Size(153, 49);
             button4.TabIndex = 2;
             button4.Text = "Сортировать по дате (возрастание)";
             button4.UseVisualStyleBackColor = false;
@@ -346,7 +436,7 @@
             // 
             button3.BackColor = SystemColors.ControlDark;
             button3.Font = new Font("Roboto", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            button3.Location = new Point(13, 263);
+            button3.Location = new Point(56, 263);
             button3.Name = "button3";
             button3.Size = new Size(479, 39);
             button3.TabIndex = 1;
@@ -354,20 +444,11 @@
             button3.UseVisualStyleBackColor = false;
             button3.Click += button3_Click;
             // 
-            // listBox1
-            // 
-            listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 15;
-            listBox1.Location = new Point(28, 26);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(445, 214);
-            listBox1.TabIndex = 3;
-            // 
             // Spacecrafts
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1337, 513);
+            ClientSize = new Size(1383, 544);
             Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel2);
@@ -413,6 +494,15 @@
         private Button button8;
         private TextBox textBox4;
         private Button button2;
-        private ListBox listBox1;
+        private ComboBox comboBox1;
+        private Label label9;
+        private ListView listView1;
+        private ColumnHeader Id;
+        private ColumnHeader Имя;
+        private ColumnHeader Тип;
+        private ColumnHeader Страна;
+        private ColumnHeader Год_старта;
+        private Button button11;
+        private ComboBox comboBox2;
     }
 }

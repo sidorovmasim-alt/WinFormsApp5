@@ -1,10 +1,16 @@
 ﻿namespace ClassLibrary1
 {
-    public class Spacecraft
+    public interface IDomainObject
     {
-        public string name { get; set; }
-        public DateOnly startyear { get; set; }
-        public string type { get; set; }
+        int Id { get; set; }
+    }
+    public class Spacecraft:IDomainObject
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public DateOnly Startyear { get; set; }
+        public string Type { get; set; }
+        public string Country { get; set; }
 
     }
 }
