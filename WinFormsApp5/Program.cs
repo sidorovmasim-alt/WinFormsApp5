@@ -1,9 +1,9 @@
-using BusinessLogic;
-using ClassLibrary1;
-using DataAccessLayer;
-using DataAccessLayer.Repositories;
+//using BusinessLogic;
+//using ClassLibrary1;
+//using DataAccessLayer;
+//using DataAccessLayer.Repositories;
 using Microsoft.EntityFrameworkCore;
-using Ninject;
+//using Ninject;
 
 namespace WinFormsApp5
 {
@@ -21,13 +21,13 @@ namespace WinFormsApp5
 
             ApplicationConfiguration.Initialize();
 
-            // Инициализируем контейнер
+            
             //IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
 
-            //// Получаем Logic через контейнер
+            
             //Logic logic = ninjectKernel.Get<Logic>();
 
-            // Передаем его в форму (если вы модифицировали конструктор формы)
+            
             Application.Run(new Spacecrafts(/*logic*/));
         }
     }

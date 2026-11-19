@@ -1,9 +1,10 @@
 ﻿using ClassLibrary1;
 using DataAccessLayer;
 using DataAccessLayer.Repositories;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Ninject;
 using Ninject.Modules;
-using Microsoft.Data.SqlClient; // <--- ДОБАВИТЬ
 using System.Data;
 
 namespace BusinessLogic
@@ -30,33 +31,36 @@ namespace BusinessLogic
             string cs = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\tanya\source\repos\WinFormsApp5\DataAccessLayer\DataAccessLayer.mdf;Integrated Security=True";
             if (selected =="EF")
             {
-                // 1. Биндим DbContextOptions (настройки для контекста)
+            
                 Bind<DbContextOptions<AppDbContext>>().ToConstant(
                     new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(cs)
 
                         .Options
                 );
 
-                // 2. Биндим сам контекст (Ninject теперь знает, что нужно передать в конструктор)
+
                 Bind<AppDbContext>().ToSelf().InSingletonScope();
 
-                // 3. Биндим EF-репозиторий (по умолчанию)
+
                 Bind<IRepository<Spacecraft>>().To<EntityRepository<Spacecraft>>()
                     .InSingletonScope();
             }
 
             else
             {
-                //4.Биндим IDbConnection для Dapper
+
                 Bind<IDbConnection>().To<SqlConnection>().InSingletonScope()
                     .WithConstructorArgument("connectionString", cs);
 
 
-                //5.Биндим Dapper - репозиторий под именем "Dapper"
                 Bind<IRepository<Spacecraft>>().To<DapperRepository<Spacecraft>>().InSingletonScope()
                     //.Named("Dapper")
                     .WithConstructorArgument("tableName", "Spacecrafts").WithConstructorArgument("connectionString", cs);
             }
+            Bind<Interfacelogic>().To<Logic>()
+                .WithConstructorArgument("sorterByDate", context => context.Kernel.Get<Interfacesorter>("ByDate"))
+                .WithConstructorArgument("sorterByType", context => context.Kernel.Get<Interfacesorter>("ByType"))
+                .WithConstructorArgument("filterByCountry", context => context.Kernel.Get<Interfacefilter>("ByContry"));
         }
     }
 }

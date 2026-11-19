@@ -1,334 +1,255 @@
-﻿using BusinessLogic;
-using ClassLibrary1;
-using DataAccessLayer;
-using DataAccessLayer.Repositories;
+﻿//using BusinessLogic;
+//using ClassLibrary1;
+//using DataAccessLayer;
+//using DataAccessLayer.Repositories;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.SqlServer;
-using Ninject;
+//using Ninject;
 using System.Data;
 using System.Security.Authentication.ExtendedProtection;
 using System.Xml.Linq;
-using static BusinessLogic.Logic;
+using Shared;
+using IView = Shared.IView;
+//using static BusinessLogic.Logic;
 
 
 namespace WinFormsApp5
 {
-    public partial class Spacecrafts : Form
+    /// <summary>
+    /// Графическое представление.
+    /// Генерирует события при нажатии кнопок и отрисовывает данные.
+    /// </summary>
+    public partial class Spacecrafts : Form, IView
     {
-        static IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
-
-        Logic logic = ninjectKernel.Get<Logic>();
-        Interfacesorter spacecraftsorterbytype = ninjectKernel.Get<Interfacesorter>("ByType");
-        Interfacesorter spacecraftsorterbydate = ninjectKernel.Get<Interfacesorter>("ByDate");
-        Interfacefilter spacecraftfilter = ninjectKernel.Get<Interfacefilter>("ByContry");
+        //static IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
+        //Interfacelogic logic = ninjectKernel.Get<Interfacelogic>();
+        /// <summary>
+        /// Конструктор формы. Инициализирует компоненты интерфейса.
+        /// </summary>
         public Spacecrafts(/*Logic logic*/)
         {
             InitializeComponent();
             
         }
+        public event Action AddSpacecraftClicked;
+        public event Action DeleteSpacecraftClicked;
+        public event Action UpdateNameClicked;
+        public event Action UpdateTypeClicked;
+        public event Action UpdateDateClicked;
+        public event Action SortByDateAscendingClicked;
+        public event Action SortByDateDesscendingClicked;
+        public event Action SortByTypeAscendingClicked;
+        public event Action SortByTypeDesscendingClicked;
+        public event Action FilterClicked;
+        public event Action ShowAllClicked;
+
+        public string SpacecraftName => textBox1.Text;
+        public DateOnly StartDate => DateOnly.FromDateTime(dateTimePicker1.Value);
+        public string SpacecraftType => textBox3.Text;
+        public string Country => comboBox1.Text;
+        public int DeleteId => int.TryParse(textBox4.Text, out int id) ? id : 0;
+        public int UpdateId => int.TryParse(textBox2.Text, out int id) ? id : 0;
+        public string FilterCountry => comboBox2.Text;
+        private string _newName;
+        private string _newType;
+        private DateOnly _newDate;
+        
+        public string NewName => _newName;
+        public string NewType => _newType;
+        public DateOnly NewDate => _newDate;
         /// <summary>
-        /// Добавляет довый космический корабль
+        /// Отображает список космических аппаратов в ListView.
+        /// Принимает коллекцию DTO-объектов, полученных от Презентера.
+        /// </summary>
+        /// <param name="spacecrafts">Список объектов для отрисовки.</param>
+
+        public void DisplaySpacecrafts(IEnumerable<SpacecraftDto> spacecrafts)
+        {
+            listView1.Items.Clear();
+            foreach (var ship in spacecrafts)
+            {
+                var item = new ListViewItem(ship.Id.ToString());
+                item.SubItems.Add(ship.Name);
+                item.SubItems.Add(ship.Type);
+                item.SubItems.Add(ship.Country);
+                item.SubItems.Add(ship.Startyear.ToString("dd.MM.yyyy"));
+                listView1.Items.Add(item);
+            }
+        }
+        /// <summary>
+        /// Очищает все текстовые поля ввода. 
+        /// </summary>
+        public void ClearInputs()
+        {
+            textBox1.Clear();
+            textBox3.Clear();
+            textBox2.Clear();
+            textBox4.Clear();
+            dateTimePicker1.Value = DateTime.Today;
+        }
+        /// <summary>
+        /// Показывает пользователю всплывающее окно с сообщением.
+        /// </summary>
+        /// <param name="message">Текст сообщения.</param>
+        public void ShowMessage(string message)
+        {
+            MessageBox.Show(message);
+        }
+        /// <summary>
+        /// открывает форму на экране.
+        /// </summary>
+        public void Run()
+        {
+            
+            Application.Run(this);
+        }
+        /// <summary>
+        /// Активирует событие , которое добавляет довый космический корабль
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button1_Click(object sender, EventArgs e)
         {
-            string name = textBox1.Text;
-            DateOnly startdate = DateOnly.FromDateTime(dateTimePicker1.Value);
-            string type = textBox3.Text;
-            string country = comboBox1.Text;
-            logic.AddSpacecraft(name, startdate, type, country);
-            textBox1.Clear();
-            textBox3.Clear();
-
-            dateTimePicker1.Value = DateTime.Today;
+            AddSpacecraftClicked?.Invoke();
         }
         /// <summary>
-        /// Выводит все космические корабли
+        /// Активирует событие , которое выводит все космические корабли
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button3_Click(object sender, EventArgs e)
         {
-            listView1.Items.Clear();
-            foreach (var ship in logic._repository.ReadAll())
-            {
-                var item = new ListViewItem(ship.Id.ToString());
-                item.SubItems.Add(ship.Name);
-                item.SubItems.Add(ship.Type);
-                item.SubItems.Add(ship.Country);
-                item.SubItems.Add(ship.Startyear.ToString("dd.MM.yyyy"));
-                listView1.Items.Add(item);
-            }
+            
+            ShowAllClicked?.Invoke();
 
         }
         /// <summary>
-        /// Меняет назвние корабля
+        /// Активирует событие , которое меняет назвние корабля
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button8_Click(object sender, EventArgs e)
         {
-            int idtochangename = 0;
-            bool isValid = false;
-
-
-            string input3 = textBox2.Text;
-
-            if (int.TryParse(input3, out idtochangename))
+            
+            using (var inputForm = new Formchangename())
             {
-                if (logic._repository.ReadAll().Any(s => s.Id == idtochangename))
+                if (inputForm.ShowDialog() == DialogResult.OK)
                 {
-                    isValid = true;
-                    using (var inputForm = new Formchangename())
-                    {
-                        if (inputForm.ShowDialog() == DialogResult.OK)
-                        {
-                            string value = inputForm.InputValue;
-                            logic.UpdateName(idtochangename, value);
-                        }
-                    }
-                    textBox2.Clear();
-                }
-                else
-                {
-                    MessageBox.Show("Неверный диапозон");
-                    textBox2.Clear();
+                    _newName = inputForm.InputValue;
+                    UpdateNameClicked?.Invoke();
                 }
             }
-            else
-            {
-                MessageBox.Show("Неверный формат ввода");
-                textBox2.Clear();
-            }
-
 
 
 
         }
         /// <summary>
-        /// Меняет дату
+        /// Активирует событие , которое меняет дату старта.
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button9_Click(object sender, EventArgs e)
         {
-            int idtochangedate = 0;
-            bool isValid = false;
-
-            string input3 = textBox2.Text;
-
-            if (int.TryParse(input3, out idtochangedate))
+            
+            using (var inputForm = new Formchangename())
             {
-                if (logic._repository.ReadAll().Any(s => s.Id == idtochangedate))
+                if (inputForm.ShowDialog() == DialogResult.OK)
                 {
-                    isValid = true;
-                    DateOnly newdate;
-                    using (var inputForm = new Formchangename())
+                    if (DateOnly.TryParse(inputForm.InputValue, out DateOnly parsedDate))
                     {
-                        if (inputForm.ShowDialog() == DialogResult.OK)
-                        {
-
-                            string input = inputForm.InputValue;
-
-                            if (DateOnly.TryParse(input, out newdate))
-                            {
-                                //startdate = DateOnly.Parse(input);
-
-                            }
-                            else
-                            {
-                                MessageBox.Show("Неверный формат даты!\n Введите дату ещё раз.");
-                            }
-                            logic.UpdateDate(idtochangedate, newdate);
-                        }
+                        _newDate = parsedDate;
+                        UpdateDateClicked?.Invoke();
                     }
-                    textBox2.Clear();
-                }
-                else
-                {
-                    MessageBox.Show("Неверный диапозон");
-                    textBox2.Clear();
+                    else
+                    {
+                        MessageBox.Show("Неверный формат даты!");
+                    }
                 }
             }
-            else
-            {
-                MessageBox.Show("Неверный формат ввода");
-                textBox2.Clear();
-            }
-
 
         }
         /// <summary>
-        /// Меняет тип корабля
+        /// Активирует событие , которое меняет тип корабля
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button10_Click(object sender, EventArgs e)
         {
-            int idtochangetype = 0;
-            bool isValid = false;
-
-
-            string input3 = textBox2.Text;
-
-            if (int.TryParse(input3, out idtochangetype))
+            
+            using (var inputForm = new Formchangename())
             {
-                if (logic._repository.ReadAll().Any(s => s.Id == idtochangetype))
+                if (inputForm.ShowDialog() == DialogResult.OK)
                 {
-                    isValid = true;
-                    using (var inputForm = new Formchangename())
-                    {
-                        if (inputForm.ShowDialog() == DialogResult.OK)
-                        {
-                            string value = inputForm.InputValue;
-                            logic.UpdateType(idtochangetype, value);
-                        }
-                    }
-                    textBox2.Clear();
+                    _newType = inputForm.InputValue;
+                    UpdateTypeClicked?.Invoke();
                 }
-                else
-                {
-                    MessageBox.Show("Неверный диапозон");
-                    textBox2.Clear();
-                }
-            }
-            else
-            {
-                MessageBox.Show("Неверный формат ввода");
-                textBox2.Clear();
             }
 
 
         }
         /// <summary>
-        /// сортирует по дате по возрастанию
+        /// Активирует событие , которое сортирует по дате по возрастанию
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button4_Click(object sender, EventArgs e)
         {
-            listView1.Items.Clear();
-            foreach (var ship in spacecraftsorterbydate.Sort(true))
-            {
-                var item = new ListViewItem(ship.Id.ToString());
-                item.SubItems.Add(ship.Name);
-                item.SubItems.Add(ship.Type);
-                item.SubItems.Add(ship.Country);
-                item.SubItems.Add(ship.Startyear.ToString("dd.MM.yyyy"));
-                listView1.Items.Add(item);
-            }
+            
+            SortByDateAscendingClicked?.Invoke();
         }
         /// <summary>
-        /// Сортирует по дате по убыванию
+        /// Активирует событие , которое сортирует по дате по убыванию
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button5_Click(object sender, EventArgs e)
         {
-            listView1.Items.Clear();
-            foreach (var ship in spacecraftsorterbydate.Sort(false))
-            {
-                var item = new ListViewItem(ship.Id.ToString());
-                item.SubItems.Add(ship.Name);
-                item.SubItems.Add(ship.Type);
-                item.SubItems.Add(ship.Country);
-                item.SubItems.Add(ship.Startyear.ToString("dd.MM.yyyy"));
-                listView1.Items.Add(item);
-            }
+            
+            SortByDateDesscendingClicked?.Invoke();
         }
         /// <summary>
-        /// Сортировка по типу возрастание
+        /// Активирует событие , которое сортирует по типу на возрастание
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button6_Click(object sender, EventArgs e)
         {
-            listView1.Items.Clear();
-            foreach (var ship in spacecraftsorterbytype.Sort(true))
-            {
-                var item = new ListViewItem(ship.Id.ToString());
-                item.SubItems.Add(ship.Name);
-                item.SubItems.Add(ship.Type);
-                item.SubItems.Add(ship.Country);
-                item.SubItems.Add(ship.Startyear.ToString("dd.MM.yyyy"));
-                listView1.Items.Add(item);
-            }
+            
+            SortByTypeAscendingClicked?.Invoke();
         }
         /// <summary>
-        /// Сортировка по типу убывание
+        /// Активирует событие , которое сортирует по типу  на убывание
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button7_Click(object sender, EventArgs e)
         {
+
             
-            listView1.Items.Clear();
-            foreach (var ship in spacecraftsorterbytype.Sort(false))
-            {
-                var item = new ListViewItem(ship.Id.ToString());
-                item.SubItems.Add(ship.Name);
-                item.SubItems.Add(ship.Type);
-                item.SubItems.Add(ship.Country);
-                item.SubItems.Add(ship.Startyear.ToString("dd.MM.yyyy"));
-                listView1.Items.Add(item);
-            }
+            SortByTypeDesscendingClicked?.Invoke();
         }
         /// <summary>
-        /// Удаляет космический корабль
+        /// Активирует событие , которое удаляет космический корабль
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button2_Click(object sender, EventArgs e)
         {
-            int idtodel = 0;
-            bool isValid = false;
-
-
-            string input2 = textBox4.Text;
-
-            if (int.TryParse(input2, out idtodel))
-            {
-                if (logic._repository.ReadAll().Any(s => s.Id == idtodel))
-                {
-                    isValid = true;
-                    logic.DeleteSpaceraft(idtodel);
-                    textBox4.Clear();
-                }
-                else
-                {
-                    MessageBox.Show("Неверный диапозон");
-
-                }
-            }
-            else
-            {
-                MessageBox.Show("Неверный формат ввода");
-            }
-
+            
+            DeleteSpacecraftClicked?.Invoke();
 
         }
         /// <summary>
-        /// фильтрует космические корабли по стране
+        /// Активирует событие , которое фильтрует космические корабли по стране
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void button11_Click(object sender, EventArgs e)
         {
-            string country2 = comboBox2.Text;
-            List<Spacecraft> Spacecrafts2 = spacecraftfilter.Filter(country2);
-            listView1.Items.Clear();
-            foreach (var ship in Spacecrafts2)
-            {
-                var item = new ListViewItem(ship.Id.ToString());
-                item.SubItems.Add(ship.Name);
-                item.SubItems.Add(ship.Type);
-                item.SubItems.Add(ship.Country);
-                item.SubItems.Add(ship.Startyear.ToString("dd.MM.yyyy"));
-                listView1.Items.Add(item);
-            }
+            
+            FilterClicked?.Invoke();
         }
 
         //private void button12_Click(object sender, EventArgs e)

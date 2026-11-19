@@ -13,6 +13,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp1", "ConsoleApp1\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataAccessLayer\DataAccessLayer.csproj", "{A576C7AB-85C6-4EB2-A558-52846E34275A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{1F03BF6D-BD8D-4C60-A862-D3FAC1CA001F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presenter", "Presenter\Presenter.csproj", "{8D6AA022-41E4-4FE6-AF6B-29AE770352E7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +43,14 @@ Global
 		{A576C7AB-85C6-4EB2-A558-52846E34275A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A576C7AB-85C6-4EB2-A558-52846E34275A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A576C7AB-85C6-4EB2-A558-52846E34275A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F03BF6D-BD8D-4C60-A862-D3FAC1CA001F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F03BF6D-BD8D-4C60-A862-D3FAC1CA001F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F03BF6D-BD8D-4C60-A862-D3FAC1CA001F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F03BF6D-BD8D-4C60-A862-D3FAC1CA001F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D6AA022-41E4-4FE6-AF6B-29AE770352E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D6AA022-41E4-4FE6-AF6B-29AE770352E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D6AA022-41E4-4FE6-AF6B-29AE770352E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D6AA022-41E4-4FE6-AF6B-29AE770352E7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

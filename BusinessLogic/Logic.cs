@@ -5,14 +5,25 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace BusinessLogic
 {
-    public class Logic
+    public class Logic: Interfacelogic
     {
         public IRepository<Spacecraft> _repository { get; set; }
-        public Logic(IRepository<Spacecraft> repository)
+        private readonly Interfacesorter _sorterByDate;
+        private readonly Interfacesorter _sorterByType;
+        private readonly Interfacefilter _filterByCountry;
+
+        public Logic(
+            IRepository<Spacecraft> repository,
+            Interfacesorter sorterByDate,
+            Interfacesorter sorterByType,
+            Interfacefilter filterByCountry)
         {
             _repository = repository;
+            _sorterByDate = sorterByDate;
+            _sorterByType = sorterByType;
+            _filterByCountry = filterByCountry;
         }
-        
+
         /// <summary>
         /// Добавляет в БД новый космический аппарат
         /// </summary>
@@ -105,6 +116,15 @@ namespace BusinessLogic
             }
         }
         /// <summary>
+        /// Метод проверяющий наличие объекта с нужным ID
+        /// </summary>
+        /// <param name="id"> Id для поиска</param>
+        /// <returns></returns>
+        public bool Exists(int id)
+        {
+            return _repository.ReadAll().Any(s => s.Id == id);
+        }
+        /// <summary>
         /// метод для получения списка всех объектов
         /// </summary>
         /// <returns></returns>
@@ -112,91 +132,36 @@ namespace BusinessLogic
         {
             return _repository.ReadAll();
         }
-
-
-    }
-    /// <summary>
-    /// классс содержащий метод сортировки по году старта
-    /// </summary>
-    public class Spacecraftsorterbydate : Interfacesorter
-    {
-        Logic logic;
-        public Spacecraftsorterbydate(Logic log)
+        /// <summary>
+        /// Сортирует космические аппараты по дате запуска.
+        /// </summary>
+        /// <param name="ascending">направление сортировки (true)-по возростанию (false)- по убыанию</param>
+        /// <returns></returns>
+        public List<Spacecraft> SortByDate(bool ascending)
         {
-            logic = log;
+            var items = _repository.ReadAll();
+            return _sorterByDate.Sort(items, ascending);
         }
         /// <summary>
-        /// Сортировка по дате
+        /// Сортирует космические аппараты по их типу.
         /// </summary>
-        /// <param name="k">параметр определяющий направление сортировки (true)-по возростанию (false)- по убыанию</param>
-        public List<Spacecraft> Sort(bool k)
+        /// <param name="ascending">направление сортировки (true)-по возростанию (false)- по убыанию</param>
+        /// <returns></returns>
+        public List<Spacecraft> SortByType(bool ascending)
         {
-            var list = logic.GetAllSpacecrafts().ToList(); ;
-
-            if (k == true)
-            {
-                list.Sort((a, b) => a.Startyear.CompareTo(b.Startyear));
-            }
-            else if (k == false)
-            {
-                list.Sort((a, b) => b.Startyear.CompareTo(a.Startyear));
-            }
-            return list;
-        }
-
-    }
-    /// <summary>
-    /// Класс содержащий метод фильтрации по стране
-    /// </summary>
-    public class Spacecraftfilterbycountry : Interfacefilter
-    {
-        public Logic logic;
-        public Spacecraftfilterbycountry(Logic log)
-        {
-            logic = log;
+            var items = _repository.ReadAll();
+            return _sorterByType.Sort(items, ascending);
         }
         /// <summary>
-        /// Фильтрует космические аппараты по стране производителю
+        /// Фильтрует космические аппараты по стране производителю.
         /// </summary>
-        /// <param name="HomeCountry">Страна производитель</param>
-        /// <returns>Возвращает список космических аппартов произведённых в одной стране</returns>
-        public List<Spacecraft> Filter(string HomeCountry)
+        /// <param name="country">направление сортировки (true)-по возростанию (false)- по убыанию</param>
+        /// <returns></returns>
+        public List<Spacecraft> FilterByCountry(string country)
         {
-            var list = logic.GetAllSpacecrafts().ToList(); ;
-
-
-            var One_country_Spacecraft = list.Where(p => p.Country == HomeCountry).ToList();
-
-            return One_country_Spacecraft;
+            var items = _repository.ReadAll();
+            return _filterByCountry.Filter(items, country);
         }
-    }
-    /// <summary>
-    /// Класс содержащий етод сортировки по типу
-    /// </summary>
-    public class Spacecraftsorterbytype : Interfacesorter
-    {
-        Logic logic;
-        public Spacecraftsorterbytype(Logic log)
-        {
-            logic = log;
-        }
-        /// <summary>
-        /// Сортировка по типу
-        /// </summary>
-        /// <param name="k">параметр определяющий направление сортировки (true)-по возростанию (false)- по убыанию</param>
-        public List<Spacecraft> Sort(bool k)
-        {
-            var list = logic.GetAllSpacecrafts().ToList(); ;
 
-            if (k == true)
-            {
-                list.Sort((a, b) => a.Type.CompareTo(b.Type));
-            }
-            else if (k == false)
-            {
-                list.Sort((a, b) => b.Type.CompareTo(a.Type));
-            }
-            return list;
-        }
-    }
+    }    
 }
