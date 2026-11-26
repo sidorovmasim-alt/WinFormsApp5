@@ -51,16 +51,49 @@ namespace ConsoleApp1
         public string FilterCountry => _filterCountry;
         public int SortChoice => _sortChoice;
 
+        /// <summary>
+        /// событие на нажатие кнопки добновления космического аппарата
+        /// </summary>
         public event Action AddSpacecraftClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки удаление космического аппарата
+        /// </summary>
         public event Action DeleteSpacecraftClicked;
+        /// <summary>
+        ///  событие на нажатие кнопки обновления имени.
+        /// </summary>
         public event Action UpdateNameClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки обновления типа
+        /// </summary>
         public event Action UpdateTypeClicked;
+        /// <summary>
+        /// событие на нажатие кнопки обновления даты.
+        /// </summary>
         public event Action UpdateDateClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки сортировки по дате в возростающем порядке
+        /// </summary>
         public event Action SortByDateAscendingClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки в убывающем порядке
+        /// </summary>
         public event Action SortByDateDesscendingClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки сортирвки по типу в возростающем порядке
+        /// </summary>
         public event Action SortByTypeAscendingClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки сортировки по типу в убывающем порядке.
+        /// </summary>
         public event Action SortByTypeDesscendingClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки фильтрации по стране производителю.
+        /// </summary>
         public event Action FilterClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки показать все объекты
+        /// </summary>
         public event Action ShowAllClicked;
         /// <summary>
         /// Выводит список космических аппаратов в консоль.

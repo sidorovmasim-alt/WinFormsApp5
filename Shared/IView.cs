@@ -23,16 +23,49 @@ namespace Shared
         string NewName { get; }
         string NewType { get; }
         DateOnly NewDate { get; }
+        /// <summary>
+        /// событие на нажатие кнопки добновления космического аппарата
+        /// </summary>
         event Action AddSpacecraftClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки удаление космического аппарата
+        /// </summary>
         event Action DeleteSpacecraftClicked;
+        /// <summary>
+        ///  событие на нажатие кнопки обновления имени.
+        /// </summary>
         event Action UpdateNameClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки обновления типа
+        /// </summary>
         event Action UpdateTypeClicked;
+        /// <summary>
+        /// событие на нажатие кнопки обновления даты.
+        /// </summary>
         event Action UpdateDateClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки сортировки по дате в возростающем порядке
+        /// </summary>
         event Action SortByDateAscendingClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки в убывающем порядке
+        /// </summary>
         event Action SortByDateDesscendingClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки сортирвки по типу в возростающем порядке
+        /// </summary>
         event Action SortByTypeAscendingClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки сортировки по типу в убывающем порядке.
+        /// </summary>
         event Action SortByTypeDesscendingClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки фильтрации по стране производителю.
+        /// </summary>
         event Action FilterClicked;
+        /// <summary>
+        /// Событие на нажатие кнопки показать все объекты
+        /// </summary>
         event Action ShowAllClicked;
 
         /// <summary>
