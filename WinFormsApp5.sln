@@ -17,6 +17,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presenter", "Presenter\Presenter.csproj", "{8D6AA022-41E4-4FE6-AF6B-29AE770352E7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ViewModel", "ViewModel\ViewModel.csproj", "{C46AFE41-E8E5-4686-9D7E-65C8C2F77CB3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WpfApp2", "WpfApp2\WpfApp2.csproj", "{5B38D5CC-1B5B-4034-A1A3-6976C7ED90CC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +55,14 @@ Global
 		{8D6AA022-41E4-4FE6-AF6B-29AE770352E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8D6AA022-41E4-4FE6-AF6B-29AE770352E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8D6AA022-41E4-4FE6-AF6B-29AE770352E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C46AFE41-E8E5-4686-9D7E-65C8C2F77CB3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C46AFE41-E8E5-4686-9D7E-65C8C2F77CB3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C46AFE41-E8E5-4686-9D7E-65C8C2F77CB3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C46AFE41-E8E5-4686-9D7E-65C8C2F77CB3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B38D5CC-1B5B-4034-A1A3-6976C7ED90CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B38D5CC-1B5B-4034-A1A3-6976C7ED90CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B38D5CC-1B5B-4034-A1A3-6976C7ED90CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B38D5CC-1B5B-4034-A1A3-6976C7ED90CC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
